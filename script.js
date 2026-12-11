@@ -226,6 +226,8 @@ const SCENARIOS = {
     appName: "WhatsApp (HTTPS)",
     senderName: "Aapka Phone",
     receiverName: "Mom ka Phone",
+    shortSender: "Phone",
+    shortReceiver: "Mom",
     dstPort: 443
   },
   http: {
@@ -235,6 +237,8 @@ const SCENARIOS = {
     appName: "Browser (HTTP)",
     senderName: "Aapka Laptop",
     receiverName: "Web Server",
+    shortSender: "Laptop",
+    shortReceiver: "Web",
     dstPort: 80
   },
   email: {
@@ -244,6 +248,8 @@ const SCENARIOS = {
     appName: "Email App (SMTP)",
     senderName: "Aapka PC",
     receiverName: "Mail Server",
+    shortSender: "PC",
+    shortReceiver: "Mail",
     dstPort: 587
   },
   game: {
@@ -253,6 +259,8 @@ const SCENARIOS = {
     appName: "Online Game (UDP)",
     senderName: "Aapka Console",
     receiverName: "Game Server",
+    shortSender: "Console",
+    shortReceiver: "Game",
     dstPort: 27015
   }
 };
@@ -753,6 +761,7 @@ function renderSvgStage() {
     $("svgSenderScreen").textContent = "READY";
     $("svgReceiverScreen").textContent = "WAITING";
     $("svgReceiverBadge").textContent = "";
+    renderMobileHop(null, sc, false);
     return;
   }
 
@@ -784,8 +793,9 @@ function renderMobileHop(cur, sc, finalDone) {
   Object.values(mapNode).forEach((id) => $(id).classList.remove("active", "done", "error"));
   Object.values(mapWire).forEach((id) => $(id).classList.remove("active", "error"));
 
-  $("mSenderLabel").textContent = sc.senderName.split(" ")[0];
-  $("mReceiverLabel").textContent = sc.receiverName.split(" ")[0];
+  $("mSenderLabel").textContent = sc.shortSender;
+  $("mSwitchLabel").textContent = state.medium === "wifi" ? "Wi-Fi" : "Switch";
+  $("mReceiverLabel").textContent = sc.shortReceiver;
   $("mHopMedium").textContent = getMediumName();
 
   const pill = $("mHopPill");
@@ -881,6 +891,9 @@ function fillStack(id, side, layers, cur, visitedSet, errorSet) {
       state.inspected = { side, layerIdx: idx };
       renderStacks();
       renderStoryCard();
+      if (window.innerWidth <= 760) {
+        $("storyCard").scrollIntoView?.({ behavior: "smooth", block: "nearest" });
+      }
     });
     box.appendChild(btn);
   });
